@@ -5,66 +5,111 @@ accesible de weAAAre. Empieza con un nivel tutorial y una mecánica de ejemplo,
 el trampolín. Hasta dónde llegue, depende de vuestro equipo.
 
 - **El original:** https://brinco-khaki.vercel.app
-- **Cómo funciona por dentro:** [GUIA.md](GUIA.md) (la lee Claude Code; vosotras no hace falta)
 
 ## El reto
 
-En una hora, convertid Brinco en el mejor juego que podáis. Más niveles, más
+En una hora, convertid Brinco en el mejor juego que podáis: más niveles, más
 mecánicas, más locura, y **accesible**. Lo que se valora es iterar mucho y que
-nadie del equipo esté parado.
+nadie del equipo esté parado. Vosotras decidís cómo os organizáis.
 
-Vosotras decidís cómo os organizáis. Una idea que funciona:
+Todo se hace con **la app de escritorio de Claude Code**: no hace falta
+escribir comandos en la terminal. Se lo pedís a Claude con palabras.
 
-- **Team lead:** crea el repositorio del equipo, reparte el trabajo, revisa
-  las pull requests y las integra.
-- **Pilotos:** cada una con Claude Code, en su rama, con una tarea pequeña.
-- **Diseño de niveles:** dibuja los mapas (son texto) y prueba que se pueden
-  jugar.
-- **Pruebas y accesibilidad:** juega cada versión publicada y dice qué falla.
+---
 
-## Paso a paso
+## 1 · La team lead prepara el juego del equipo (5 min)
 
-**Team lead (5 min):**
+Solo una persona por equipo.
 
-1. Arriba en esta página: «Use this template» → «Create a new repository».
-   Ponle el nombre de vuestro juego y déjalo público.
-2. En vuestro repositorio: Settings → Collaborators → «Add people» e invita a
-   tu equipo.
-3. En Vercel: «Add New» → «Project» → importa el repositorio → «Deploy».
-   Pega el enlace en el chat.
+1. **Crea el repositorio del equipo.** Abre este enlace (con tu sesión de
+   GitHub iniciada):
 
-**El resto del equipo:**
+   👉 **https://github.com/new?template_name=brinco&template_owner=cgm164**
 
-1. Acepta la invitación que te llega por correo de GitHub.
-2. En la terminal:
+   Ponle el nombre de vuestro juego (por ejemplo `brinco-las-saltarinas`),
+   déjalo en **Public** y pulsa **Create repository**.
 
-   ```bash
-   git clone https://github.com/USUARIO-DEL-LEAD/NOMBRE-DEL-JUEGO.git
-   cd NOMBRE-DEL-JUEGO
-   open index.html
+   ⚠️ No uséis «Fork»: con un fork, las pull requests se van al repositorio de
+   Carlos en lugar de al vuestro.
+2. **Invita a tu equipo.** En vuestro repositorio: **Settings** →
+   **Collaborators** → **Add people** → el usuario de GitHub de cada persona.
+   Les llegará un correo que tienen que aceptar.
+3. **Publícalo.** En https://vercel.com/new importa el repositorio y pulsa
+   **Deploy**. Pega el enlace del juego y el del repositorio en el chat.
+
+## 2 · Todo el equipo: traer el juego a tu ordenador (una sola vez)
+
+1. Acepta la invitación del correo de GitHub.
+2. Abre **Claude** en el ordenador → pestaña **Code** → sesión nueva.
+3. Elige como carpeta tu carpeta de proyectos (por ejemplo, Documentos).
+4. Escríbele:
+
+   ```text
+   Clona aquí el repositorio https://github.com/USUARIO/NOMBRE-DEL-JUEGO
+   y ábreme el juego en el navegador.
    ```
 
-   (En Windows, `start index.html`).
-3. Por cada tarea: `git switch -c nombre-de-la-tarea`, `claude`, y a pedir.
-4. Al terminar: «Haz un commit con esto», `git push -u origin nombre-de-la-tarea`
-   y la pull request en GitHub. El team lead la revisa y la fusiona.
-5. Vuelta a `main` (`git switch main` y `git pull`) y a por la siguiente.
+   (Cambia la dirección por la de vuestro repositorio).
+5. Si te pide permiso para ejecutar algo, léelo y acepta.
 
-## Cómo pedírselo a Claude Code
+## 3 · Cada tarea, una sesión nueva
 
-```text
-Lee CLAUDE.md y GUIA.md.
+1. En Claude → **Code** → sesión nueva, eligiendo **la carpeta del juego**.
+2. Claude trabaja en **su propia copia** del proyecto (se llama *worktree*).
+   Por eso podéis tener varias sesiones a la vez, en una o varias personas,
+   sin pisaros.
+3. Pídele la tarea. Por ejemplo:
 
-Queremos un enemigo que patrulla de lado a lado por el suelo y que te
-mata si lo tocas, pero si le saltas encima, desaparece. Ponle una letra
-libre y añade tres a un nivel nuevo, «El bosque».
+   ```text
+   Lee CLAUDE.md y GUIA.md.
 
-Dinos cómo probarlo.
-```
+   Queremos un enemigo que patrulla por el suelo y que te mata si lo tocas,
+   pero si le saltas encima, desaparece. Ponle una letra libre y añade tres
+   a un nivel nuevo, «El bosque».
+
+   Dinos cómo probarlo.
+   ```
+4. Pruébalo como te diga. Si algo no va, díselo con lo que has visto: «al
+   saltar encima del enemigo me muero igual».
+5. Cuando funcione, escríbele:
+
+   ```text
+   Súbelo a GitHub y abre una pull request con un título claro.
+   ```
+
+   Pega el enlace de la pull request en vuestro chat de equipo.
+
+## 4 · La team lead revisa e integra
+
+1. Abre la pull request en GitHub y mira qué archivos cambia (**Files
+   changed**). Debería ser su mecánica, su nivel y una línea en `index.html`.
+2. Si quieres probarla antes, pídeselo a Claude: «Pruébame la rama de esta
+   pull request: ENLACE».
+3. **Merge pull request**. En un minuto está publicada en vuestro enlace de
+   Vercel.
+4. Si GitHub dice que hay un conflicto, pídeselo a Claude: «Resuelve el
+   conflicto de esta pull request: ENLACE».
+
+Después de cada fusión, quien siga trabajando empieza su siguiente tarea en
+**una sesión nueva**, que ya parte de lo último.
+
+---
 
 ## Pautas básicas
 
-- Ramas cortas y pull requests pequeñas: mejor tres pequeñas que una enorme.
-- `main` siempre funciona. Lo que se fusiona, se ha probado antes.
+- Tareas pequeñas: mejor tres pull requests pequeñas que una enorme.
 - Una mecánica por archivo en `mecanicas/` y un nivel por archivo en `niveles/`.
-- El juego tiene que ser accesible: mirad la sección de CLAUDE.md.
+  Así casi nunca chocáis.
+- Lo que entra en `main`, funciona. Se prueba antes de fusionar.
+- El juego tiene que ser accesible: mirad la sección de `CLAUDE.md`.
+
+## Para que os dure la cuota
+
+- Usad el modelo **Sonnet**: va sobrado para este juego.
+- Una sesión por tarea, y cerrad las que ya habéis terminado.
+- Si a alguien se le acaba, otra persona del equipo coge el relevo.
+
+## Para curiosas
+
+- [GUIA.md](GUIA.md): todo lo que se puede hacer con el motor (lo lee Claude).
+- [CLAUDE.md](CLAUDE.md): las reglas del proyecto para Claude.
