@@ -4,7 +4,7 @@ El juego de plataformas que construye toda la clase en la tutoría del módulo 7
 del intensivo de Diseño accesible de weAAAre. Empieza con un nivel tutorial y
 una mecánica de ejemplo. Hasta dónde llegue, depende de vosotras.
 
-- **Jugar:** https://brinco-carlos.vercel.app (se actualiza solo cada vez que se fusiona una pull request)
+- **Jugar:** https://brinco-khaki.vercel.app (se actualiza solo cada vez que se fusiona una pull request)
 - **Cómo funciona por dentro:** [GUIA.md](GUIA.md) (la lee Claude Code; vosotras no hace falta)
 
 ## El reto
