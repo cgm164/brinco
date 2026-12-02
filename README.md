@@ -55,9 +55,11 @@ Solo una persona por equipo.
 ## 3 · Cada tarea, una sesión nueva
 
 1. En Claude → **Code** → sesión nueva, eligiendo **la carpeta del juego**.
-2. Claude trabaja en **su propia copia** del proyecto (se llama *worktree*).
-   Por eso podéis tener varias sesiones a la vez, en una o varias personas,
-   sin pisaros.
+2. **Antes de escribir nada**, mira la fila que hay debajo del cuadro de texto:
+   - activa **Worktree**: así Claude trabaja en **su propia copia** del
+     proyecto y podéis tener varias sesiones a la vez sin pisaros (viene
+     desactivado, hay que encenderlo en cada sesión nueva);
+   - en el selector de modelo, a la derecha, elige **Sonnet**.
 3. Pídele la tarea. Por ejemplo:
 
    ```text
@@ -77,7 +79,12 @@ Solo una persona por equipo.
    Súbelo a GitHub y abre una pull request con un título claro.
    ```
 
-   Pega el enlace de la pull request en vuestro chat de equipo.
+   Si no puede abrirla él solo, te dará un enlace de GitHub: ábrelo y pulsa
+   **Create pull request**. Pega el enlace de la pull request en vuestro chat
+   de equipo.
+
+¿Dudas con la app? La guía oficial, en español:
+https://code.claude.com/docs/es/desktop
 
 ## 4 · La team lead revisa e integra
 
